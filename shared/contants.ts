@@ -20,6 +20,7 @@ import {
   SiNestjs,
   SiNextdotjs,
   SiNodedotjs,
+  SiPayloadcms,
   SiPhp,
   SiPostgresql,
   SiReact,
@@ -28,6 +29,7 @@ import {
   SiSupabase,
   SiTailwindcss,
   SiTypescript,
+  SiVercel,
   SiZod,
 } from 'react-icons/si'
 import { MdApi, MdEmail, MdIntegrationInstructions } from 'react-icons/md'
@@ -460,6 +462,36 @@ export const projects: Project[] = [
       alt: 'FlowOps dashboard showing customer and lead totals, win rate, a 12-month revenue chart and pipeline value by stage',
       width: 2557,
       height: 1212,
+    },
+  },
+  {
+    id: 'web-cms',
+    name: 'Web CMS',
+    tagline: 'CMS-Powered Business Website',
+    description:
+      'A full-stack business website with a built-in content admin. Editors manage pages, blog posts, services, projects and media in the Payload admin without a developer. The repository includes a fictional demo site, Northstar Digital Studio.',
+    features: [
+      'Block-based page builder with 10 block types',
+      'Payload admin with Administrator and Editor roles',
+      'Blog, services and projects with draft and publish',
+      'Media library, SEO fields and a contact form with server validation',
+    ],
+    demo: 'https://web-cms-one.vercel.app/',
+    github: 'https://github.com/vohungbk/web-cms',
+    detailPath: '/projects/web-cms',
+    technologies: [
+      skillByTitle('Next.js'),
+      skillByTitle('TypeScript'),
+      skillByTitle('Tailwind CSS'),
+      { name: 'Payload CMS', Icon: SiPayloadcms, color: '#FFFFFF' },
+      { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1' },
+      { name: 'Vercel', Icon: SiVercel, color: '#FFFFFF' },
+    ],
+    image: {
+      url: '/images/web-cms/homepage.png',
+      alt: 'Web CMS demo site home page for the fictional Northstar Digital Studio, with a hero heading and a call to action',
+      width: 1440,
+      height: 900,
     },
   },
   {

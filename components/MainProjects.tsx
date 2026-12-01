@@ -1,6 +1,7 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { FC } from 'react'
-import { BiLinkExternal } from 'react-icons/bi'
+import { BiBookOpen, BiLinkExternal } from 'react-icons/bi'
 import { FaGithub } from 'react-icons/fa'
 import { projects } from '../shared/contants'
 import DemoAccess from './DemoAccess'
@@ -84,6 +85,15 @@ const MainProjects: FC = () => {
                   <FaGithub size={22} aria-hidden="true" />
                   <span>View GitHub</span>
                 </a>
+              )}
+              {project.detailPath && (
+                <Link
+                  href={project.detailPath}
+                  aria-label={`Read the ${project.name} case study`}
+                >
+                  <BiBookOpen size={22} aria-hidden="true" />
+                  <span>Case Study</span>
+                </Link>
               )}
             </ActionsStyled>
           </InfoStyled>
