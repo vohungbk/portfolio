@@ -10,13 +10,7 @@ import * as gtag from '../lib/gtag'
 import { useRouter } from 'next/router'
 import { Poppins } from 'next/font/google'
 import { socialLinks } from '../shared/contants'
-import {
-  DESCRIPTION,
-  OG_IMAGE,
-  SITE_NAME,
-  SITE_URL,
-  TITLE,
-} from '../shared/seo'
+import { OG_IMAGE, SITE_NAME, SITE_URL, getPageSeo } from '../shared/seo'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -50,6 +44,12 @@ const personJsonLd = {
 
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter()
+  const {
+    title: TITLE,
+    description: DESCRIPTION,
+    path,
+  } = getPageSeo(router.pathname)
+  const pageUrl = `${SITE_URL}${path}`
   useEffect(() => {
     if (!gtag.GA_TRACKING_ID) return
     const handleRouteChange = (url: string) => {
@@ -72,7 +72,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         <meta name="author" content={SITE_NAME} />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="theme-color" content="#101010" />
-        <link rel="canonical" href={`${SITE_URL}/`} />
+        <link rel="canonical" href={pageUrl} />
 
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link
@@ -87,7 +87,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:locale" content="en_US" />
-        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta property="og:url" content={pageUrl} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:image" content={OG_IMAGE.url} />

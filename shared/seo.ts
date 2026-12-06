@@ -10,3 +10,26 @@ export const OG_IMAGE = {
   height: 630,
   alt: 'Hung Vo, Full-Stack Developer. Next.js, React, TypeScript and NestJS.',
 }
+
+export interface PageSeo {
+  title: string
+  description: string
+  path: string
+}
+
+const projectPages: Record<string, PageSeo> = {
+  '/projects/web-cms': {
+    title: 'Web CMS | Case Study | Hung Vo',
+    description:
+      'Web CMS is a CMS-powered business website built with Next.js, Payload CMS and PostgreSQL, with a block-based page builder and an admin for Administrators and Editors.',
+    path: '/projects/web-cms',
+  },
+}
+
+// Meta tags per route. Unknown routes, including the home page, use the site defaults.
+export const getPageSeo = (pathname: string): PageSeo =>
+  projectPages[pathname] ?? {
+    title: TITLE,
+    description: DESCRIPTION,
+    path: '/',
+  }

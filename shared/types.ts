@@ -50,6 +50,8 @@ export interface Project {
   features: string[]
   demo: string
   github?: string
+  /** Internal route of the project detail page, when one exists */
+  detailPath?: string
   demoAccess?: ProjectDemoAccess
   /** Wider screenshot column that keeps the image's native aspect ratio */
   largeMedia?: boolean
