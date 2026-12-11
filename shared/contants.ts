@@ -448,7 +448,7 @@ export const projects: Project[] = [
     demo: 'https://flowops-steel.vercel.app/',
     github: 'https://github.com/vohungbk/flowops',
     demoAccess: {
-      email: 'sarah.rep@demo.app',
+      email: 'sarah.rep@demo.flowops',
       password: 'demo@2026',
     },
     technologies: [
